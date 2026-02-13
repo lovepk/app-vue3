@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 产出
+dist/
+dist-ssr/
+stats.html
+
+# Lint cache
+.eslintcache
+.stylelintcache
+
+# 版本锁定 (use pnpm)
+package-lock.json
+yarn.lock
+
+# Local history
+.history
+
+# OS files
+.DS_Store

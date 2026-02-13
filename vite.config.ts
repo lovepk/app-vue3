@@ -1,0 +1,60 @@
+/*
+ * @Author: 王俊
+ * @Date: 2026-02-09 16:45:44
+ * @LastEditTime: 2026-02-12 18:41:00
+ * @FilePath: /portal-v3/vite.config.ts
+ * @Description:
+ */
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import UnoCSS from "unocss/vite";
+import AutoImport from "unplugin-auto-import/vite";
+import Components from "unplugin-vue-components/vite";
+import { AntDesignVueResolver } from "unplugin-vue-components/resolvers";
+import { resolve } from "path";
+
+const pathSrc = resolve(__dirname, "src");
+
+// https://vite.dev/config/
+export default defineConfig({
+  resolve: {
+    alias: {
+      "@": pathSrc,
+    },
+  },
+  plugins: [
+    vue(),
+    UnoCSS(),
+    // 按需组件自动导入
+    Components({
+      resolvers: [
+        // 按需导入 AntDesignVue 组件
+        AntDesignVueResolver({
+          // Ant Design Vue 4.x 用的是 CSS-in-JS
+          importStyle: false,
+        }),
+      ],
+      // 按需导入指定自定义组件位置(默认:src/components)
+      dirs: ["src/components"],
+      // 自动生成导入组件类型声明文件路径 (false:关闭自动生成)
+      dts: process.argv.includes("--dts") ? "src/types/components.d.ts" : false,
+    }),
+    // API 自动导入
+    AutoImport({
+      // 按需导入 Vue 函数，如：ref, reactive, toRef 等
+      imports: ["vue", "pinia", "vue-router", "vue-i18n"],
+      resolvers: [],
+      eslintrc: {
+        // 是否自定生成
+        enabled: true,
+        // eslintrc-auto-import.json 告诉 ESLint 这些自动导入的 API 是全局变量，不要报 no-undef 错误
+        filepath: "./.eslintrc-auto-import.json",
+        globalsPropValue: true,
+      },
+      // 是否支持 Vue 模板
+      vueTemplate: true,
+      // 自动生成导入函数类型声明文件 (false:关闭自动生成)
+      dts: process.argv.includes("--dts") ? "src/types/auto-imports.d.ts" : false,
+    }),
+  ],
+});

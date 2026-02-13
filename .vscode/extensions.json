@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "vue.volar",
+    "antfu.unocss",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "stylelint.vscode-stylelint",
+    "editorconfig.editorconfig",
+    "obkoro1.korofileheader",
+    "ms-vscode.vscode-typescript-next",
+    "eamodio.gitlens"
+  ],
+}
