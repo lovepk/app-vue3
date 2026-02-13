@@ -1,7 +1,7 @@
 /*
  * @Author: 王俊
  * @Date: 2026-02-09 16:45:44
- * @LastEditTime: 2026-02-13 10:50:37
+ * @LastEditTime: 2026-02-13 16:59:45
  * @FilePath: /portal-v3/vite.config.ts
  * @Description:
  */
@@ -11,6 +11,7 @@ import UnoCSS from "unocss/vite";
 import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import { AntDesignVueResolver } from "unplugin-vue-components/resolvers";
+import checker from "vite-plugin-checker";
 import { resolve } from "path";
 
 const pathSrc = resolve(__dirname, "src");
@@ -57,6 +58,26 @@ export default defineConfig({
       vueTemplate: true,
       // 自动生成导入函数类型声明文件 (false:关闭自动生成)
       dts: process.argv.includes("--dts") ? "src/types/auto-imports.d.ts" : false,
+    }),
+    checker({
+      stylelint: {
+        // Stylelint 命令（必须）
+        lintCommand: 'stylelint "src/**/*.{vue,css,html}"',
+        // 是否在开发时输出到终端（默认 true）
+        dev: {
+          logLevel: ["error", "warning"], // 显示错误和警告
+        },
+      },
+      // 可选：也启用 ESLint
+      // eslint: {
+      //   lintCommand: 'eslint "src/**/*.{vue,ts,js}"',
+      // },
+      overlay: {
+        position: "tr", // 浏览器遮罩层位置（top-left）
+        initialIsOpen: true, // 启动时自动打开
+      },
+      terminal: true, // 在终端打印
+      enableBuild: false, // 不需要构建时检查
     }),
   ],
 });

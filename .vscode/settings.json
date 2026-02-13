@@ -16,6 +16,9 @@
     "strings": true
   },
 
+  "stylelint.enable": true,
+  "stylelint.validate": ["css", "vue", "html"],
+
 	"editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
     "source.fixAll.eslint": "explicit",
