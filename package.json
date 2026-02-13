@@ -7,6 +7,7 @@
     "dev": "vite",
     "dev:types": "pnpm clean:types && vite -- --dts",
     "clean:types": "rm -rf src/types/components.d.ts src/types/auto-imports.d.ts .eslintrc-auto-import.json",
+    "antd:types": "node gen-ant-types.ts",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview"
   },

@@ -8,7 +8,6 @@
     "paths": {
       "@/*": ["src/*"]
     },
-    "noEmit": true,
 
     // 严格性和类型检查相关配置
     "strict": true,
@@ -26,9 +25,8 @@
     "allowJs": true,
 
     // 类型声明相关配置
-    "types": ["node", "vite/client", "src/types/components.d.ts"]
+    "types": ["node", "vite/client", "ant-design-vue/typings/global"]
   },
-  // "files": ["src/types/components.d.ts"],
   "include": [
     "types/**/*.d.ts",
     "src/**/*.ts",

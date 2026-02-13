@@ -7,7 +7,6 @@
     "stylelint.vscode-stylelint",
     "editorconfig.editorconfig",
     "obkoro1.korofileheader",
-    "ms-vscode.vscode-typescript-next",
-    "eamodio.gitlens"
+    "eamodio.gitlens",
   ],
 }

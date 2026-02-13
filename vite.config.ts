@@ -1,7 +1,7 @@
 /*
  * @Author: 王俊
  * @Date: 2026-02-09 16:45:44
- * @LastEditTime: 2026-02-12 18:41:00
+ * @LastEditTime: 2026-02-13 10:50:37
  * @FilePath: /portal-v3/vite.config.ts
  * @Description:
  */
@@ -38,6 +38,8 @@ export default defineConfig({
       dirs: ["src/components"],
       // 自动生成导入组件类型声明文件路径 (false:关闭自动生成)
       dts: process.argv.includes("--dts") ? "src/types/components.d.ts" : false,
+      //types: [] - 这个配置会阻止 Resolver 向 dts 文件写入类型。
+      types: [],
     }),
     // API 自动导入
     AutoImport({
