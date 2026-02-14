@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "vite",
     "dev:types": "pnpm clean:types && vite -- --dts",
+    "build": "npm run type-check && npm run lint:eslint && npm run lint:stylelint && vite build",
     "clean:types": "rm -rf src/types/components.d.ts src/types/auto-imports.d.ts .eslintrc-auto-import.json",
     "antd:types": "node gen-ant-types.ts",
-    "lint:eslint": "eslint --cache \"src/**/*.{vue,ts,js}\" --fix",
-    "build": "vue-tsc --noEmit && vite build",
+    "lint:eslint": "eslint --cache \"src/**/*.{vue,ts,js}\"",
+    "lint:stylelint": "stylelint --cache \"**/*.{css,scss,vue}\"",
+    "type-check": "vue-tsc --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
