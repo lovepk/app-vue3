@@ -5,6 +5,8 @@
   "editor.tabSize": 2,
 	"editor.formatOnSave": true,
 
+
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
   // 要求有配置文件才生效
   "prettier.requireConfig": true,
 
@@ -16,9 +18,6 @@
 
   "stylelint.enable": true,
   "stylelint.validate": ["css", "vue", "html"],
-
-  "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.formatOnSaveMode": "file",
 
 	"editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",

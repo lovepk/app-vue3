@@ -1,7 +1,7 @@
 /*
  * @Author: 王俊
  * @Date: 2026-02-09 16:45:44
- * @LastEditTime: 2026-02-14 11:18:03
+ * @LastEditTime: 2026-02-14 14:57:08
  * @FilePath: /portal-v3/vite.config.ts
  * @Description:
  */
@@ -68,13 +68,17 @@ export default defineConfig({
           logLevel: ["error", "warning"], // 显示错误和警告
         },
       },
-      // 可选：也启用 ESLint
-      // eslint: {
-      //   lintCommand: 'eslint "src/**/*.{vue,ts,js}"',
-      // },
+      eslint: {
+        lintCommand: "eslint src/**/*.{vue,ts,js}", // ESLint 检查命令
+        useFlatConfig: true,
+        dev: {
+          logLevel: ["error", "warning"], // 开发环境显示的错误级别
+        },
+      },
       overlay: {
         position: "tr", // 浏览器遮罩层位置（top-left）
         initialIsOpen: true, // 启动时自动打开
+        panelStyle: `opacity: 0.5;`,
       },
       terminal: true, // 在终端打印
       enableBuild: false, // 不需要构建时检查

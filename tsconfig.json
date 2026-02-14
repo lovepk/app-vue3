@@ -27,6 +27,13 @@
     // 类型声明相关配置
     "types": ["node", "vite/client", "ant-design-vue/typings/global"]
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "uno.config.ts", "eslint.config.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vite.config.ts",
+    "uno.config.ts",
+    "eslint.config.ts",
+    "gen-ant-types.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

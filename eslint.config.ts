@@ -8,12 +8,6 @@ import fs from "node:fs";
 import configPrettier from "eslint-config-prettier";
 import prettierPlugin from "eslint-plugin-prettier";
 
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 // 解析自动导入配置
 let autoImportGlobals = {};
 try {
@@ -143,7 +137,15 @@ export default defineConfig([
       "@typescript-eslint/no-empty-object-type": "off",
       "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/no-non-null-assertion": "off",
-      "@typescript-eslint/no-unused-vars": "error", // 降级为警告
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_", // 忽略以 _ 开头的参数
+          varsIgnorePattern: "^_", // 忽略以 _ 开头的变量
+          caughtErrorsIgnorePattern: "^_", // 忽略以 _ 开头的 catch 参数
+          destructuredArrayIgnorePattern: "^_", // 忽略以 _ 开头的解构数组
+        },
+      ], // 降级为警告
       "@typescript-eslint/no-unused-expressions": "warn", // 降级为警告
       "@typescript-eslint/consistent-type-imports": "off", // 关闭强制使用type import
       "@typescript-eslint/no-import-type-side-effects": "error",
@@ -158,7 +160,6 @@ export default defineConfig([
       "@typescript-eslint/no-unused-vars": "off",
     },
   },
-
 
   // Prettier 集成（必须放在最后）
   {
