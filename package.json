@@ -9,7 +9,7 @@
     "clean:types": "rm -rf src/types/components.d.ts src/types/auto-imports.d.ts .eslintrc-auto-import.json",
     "antd:types": "node gen-ant-types.ts",
     "lint:eslint": "eslint --cache \"src/**/*.{vue,ts,js}\" --fix",
-    "build": "vue-tsc -b && vite build",
+    "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
