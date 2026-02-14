@@ -13,23 +13,21 @@ const rules: Rule[] = [
     ([, , color = "default", , direction = "45"]) => {
       // 使用 Record 类型
       const colors: Record<string, string> = {
-        default: "rgba(0, 0, 0, 0.05)",
-        primary: "rgba(59, 130, 246, 0.1)",
-        secondary: "rgba(107, 114, 128, 0.1)",
-        success: "rgba(34, 197, 94, 0.1)",
-        warning: "rgba(245, 158, 11, 0.1)",
-        error: "rgba(239, 68, 68, 0.1)",
-      };
-
-      const directions: Record<string, string> = {
-        horizontal: "90deg",
-        vertical: "0deg",
-        "45": "45deg",
-        "135": "135deg",
-      };
-
-      const stripeColor = colors[color] || colors.default;
-      const stripeAngle = directions[direction] || "45deg";
+          default: "rgba(0, 0, 0, 0.05)",
+          primary: "rgba(59, 130, 246, 0.1)",
+          secondary: "rgba(107, 114, 128, 0.1)",
+          success: "rgba(34, 197, 94, 0.1)",
+          warning: "rgba(245, 158, 11, 0.1)",
+          error: "rgba(239, 68, 68, 0.1)",
+        },
+        directions: Record<string, string> = {
+          horizontal: "90deg",
+          vertical: "0deg",
+          "45": "45deg",
+          "135": "135deg",
+        },
+        stripeColor = colors[color] || colors.default,
+        stripeAngle = directions[direction] || "45deg";
 
       return {
         "background-image": `linear-gradient(${stripeAngle}, 

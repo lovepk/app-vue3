@@ -2,19 +2,18 @@
  * @Author: 王俊
  * @Date: 2026-02-09 16:45:44
  * @LastEditors: 王俊
- * @LastEditTime: 2026-02-13 16:46:48
+ * @LastEditTime: 2026-02-14 13:53:27
  * @FilePath: /portal-v3/src/components/HelloWorld.vue
  * @Description: 
 -->
+<template>
+  <h1 class="p-2">{{ msg }}{{ count }}</h1>
+</template>
+
 <script setup lang="ts">
 defineProps<{ msg: string }>();
-
-const count = ref(1);
+const count = ref(12);
 </script>
-
-<template>
-  <h1 class="p-2">{{ msg }}</h1>
-</template>
 
 <style scoped>
 .read-the-docs {
