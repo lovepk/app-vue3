@@ -85,7 +85,7 @@ try {
     // 根据 shell 脚本：未找到 JIRA ID 时，保留原始提交信息并给出提示
     console.log(`⚠️ 未能在当前分支名称 '${branchName}' 的末尾找到 JIRA ID。提交信息未修改。`);
     console.log("   分支命名建议: 以 JIRA ID 结尾，如 feat-260203-v26-4-title-EVOCLOUD-46114");
-    // process.exit(1);
+    process.exit(1);
   }
 } catch (error: any) {
   console.error("❌ 处理 JIRA ID 时出错:", error.message);
