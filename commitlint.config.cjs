@@ -46,9 +46,6 @@ module.exports = {
     useEmoji: true,
     allowCustomScopes: true,
     allowEmptyScopes: true,
-    skipQuestions: [],
-    issuePrefixes: [{ value: "closed", name: "closed:   ISSUES已处理" }],
-    allowCustomIssuePrefix: true,
-    allowEmptyIssuePrefix: true,
+    skipQuestions: ["breaking"],
   },
 };
