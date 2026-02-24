@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-. "$(dirname "$0")/_/husky.sh"
+# . "$(dirname "$0")/_/husky.sh"
 # 检查是否是通过 npm run commit 执行的
 # 如果是，则跳过（避免重复执行）
 if [ "$npm_lifecycle_event" = "commit" ]; then
