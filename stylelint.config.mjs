@@ -7,4 +7,8 @@ export default {
       customSyntax: "postcss-html",
     },
   ],
+  rules: {
+    // 关闭 no-empty-source 规则
+    "no-empty-source": null,
+  },
 };

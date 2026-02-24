@@ -2,16 +2,18 @@
  * @Author: 王俊
  * @Date: 2026-02-09 16:45:44
  * @LastEditors: 王俊
- * @LastEditTime: 2026-02-14 15:16:25
+ * @LastEditTime: 2026-02-24 18:03:38
  * @FilePath: /portal-v3/src/components/HelloWorld.vue
  * @Description: 
 -->
 <template>
-  <h1 class="p-2">{{ msg }}{{ count }}</h1>
+  <h1 class="p-2">{{ msg }} {{ count }}</h1>
 </template>
 
 <script setup lang="ts">
-defineProps<{ msg: string }>();
+withDefaults(defineProps<{ msg?: string }>(), {
+  msg: "hello world",
+});
 const count = ref(12);
 </script>
 

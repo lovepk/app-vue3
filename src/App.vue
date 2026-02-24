@@ -1,18 +1,15 @@
 <!--
  * @Author: 王俊
  * @Date: 2026-02-09 16:45:44
- * @LastEditTime: 2026-02-13 19:18:49
+ * @LastEditTime: 2026-02-24 17:53:30
  * @FilePath: /portal-v3/src/App.vue
  * @Description: 
 -->
 <template>
-  <HelloWorld msg="Vite + Vue" />
-  <a-button>111</a-button>
+  <router-view></router-view>
 </template>
 
-<script setup lang="ts">
-import HelloWorld from "./components/HelloWorld.vue";
-</script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .aaaa {
