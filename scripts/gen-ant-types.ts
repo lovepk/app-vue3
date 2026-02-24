@@ -1,16 +1,11 @@
-/*
- * @Author: 王俊
- * @Date: 2026-02-13 10:39:25
- * @LastEditors: 王俊
- * @LastEditTime: 2026-02-13 11:21:45
- * @FilePath: /portal-v3/gen-ant-types.ts
- * @Description: 自动生成ant-design-vue组件的类型声明文件，目的是支持编辑器输入a-的时候能提示自动补全
- */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
+
+const __dirname = path.resolve(scriptsDir, "..");
+
 const projectRoot = path.resolve(__dirname);
 const antdTypesPath = path.resolve(projectRoot, "node_modules/ant-design-vue/typings/global.d.ts");
 

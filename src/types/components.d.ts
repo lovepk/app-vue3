@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AButton: typeof import('ant-design-vue/es')['Button']
     HelloWorld: typeof import('./../components/HelloWorld.vue')['default']
   }
 }

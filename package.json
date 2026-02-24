@@ -8,17 +8,39 @@
     "dev:types": "pnpm clean:types && vite -- --dts",
     "build": "npm run type-check && npm run lint:eslint && npm run lint:stylelint && vite build",
     "clean:types": "rm -rf src/types/components.d.ts src/types/auto-imports.d.ts .eslintrc-auto-import.json",
-    "antd:types": "node gen-ant-types.ts",
+    "antd:types": "node scripts/gen-ant-types.ts",
     "lint:eslint": "eslint --cache \"src/**/*.{vue,ts,js}\"",
     "lint:stylelint": "stylelint --cache \"src/**/*.{vue,css,html}\"",
+    "lint:lint-staged": "lint-staged",
     "type-check": "vue-tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "husky",
+    "commit": "git-cz"
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  },
+  "lint-staged": {
+    "*.{js,ts}": [
+      "eslint"
+    ],
+    "*.{vue,html}": [
+      "eslint",
+      "stylelint"
+    ],
+    "*.{css}": [
+      "stylelint"
+    ]
   },
   "dependencies": {
     "ant-design-vue": "4.2.6",
     "vue": "^3.5.25"
   },
   "devDependencies": {
+    "@commitlint/cli": "^20.4.2",
+    "@commitlint/config-conventional": "^20.4.2",
     "@eslint/js": "^10.0.1",
     "@iconify/utils": "^3.1.0",
     "@types/node": "^24.10.1",
@@ -26,11 +48,15 @@
     "@unocss/reset": "^66.6.0",
     "@vitejs/plugin-vue": "^6.0.2",
     "@vue/tsconfig": "^0.8.1",
+    "commitizen": "^4.3.1",
+    "cz-git": "^1.12.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
     "eslint-plugin-vue": "^10.7.0",
     "globals": "^17.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "postcss-html": "^1.8.1",
     "prettier": "^3.8.1",
     "stylelint": "^17.2.0",

@@ -1,6 +1,6 @@
 /* eslint-disable */
 // 自动生成 Ant Design Vue 组件类型 - 请勿手动修改
-// 生成时间: 2/13/2026, 11:21:53 AM
+// 生成时间: 2/24/2026, 2:05:45 PM
 // 组件数量: 134
 import type { GlobalComponents as AntdGlobalComponents } from 'ant-design-vue';
 declare module 'vue' {
