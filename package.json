@@ -15,7 +15,7 @@
     "type-check": "vue-tsc --noEmit",
     "preview": "vite preview",
     "prepare": "husky",
-    "commit": "npm run lint:lint-staged || (echo '代码检查失败，请修复后再提交' && exit 1) && git-cz"
+    "commit": "npm run lint:lint-staged || (echo '如果代码检查失败，请修复后再提交' && exit 1) && git-cz"
   },
   "config": {
     "commitizen": {
@@ -30,7 +30,7 @@
       "eslint",
       "stylelint"
     ],
-    "*.{css}": [
+    "*.css": [
       "stylelint"
     ]
   },
