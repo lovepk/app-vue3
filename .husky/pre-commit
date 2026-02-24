@@ -3,10 +3,10 @@
 # 检查是否是通过 npm run commit 执行的
 # 如果是，则跳过（避免重复执行）
 if [ "$npm_lifecycle_event" = "commit" ]; then
-  echo "通过 npm run commit 提交，跳过 pre-commit 检查（已在 commit 脚本中执行）"
+  # echo "通过 npm run commit 提交，跳过 pre-commit 检查（已在 commit 脚本中执行）"
   exit 0
 fi
 
 # 如果是直接 git commit，则执行代码检查
-echo "检测到直接 git commit，执行代码检查..."
+# echo "检测到直接 git commit，执行代码检查..."
 npm run lint:lint-staged
