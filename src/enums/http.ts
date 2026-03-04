@@ -13,7 +13,7 @@ export const enum HttpCodeEnum {
   BAD_REQUEST = 400,
 
   /**
-   * 未登录
+   * token问题
    */
   UNAUTHORIZED = 401,
 
@@ -31,4 +31,11 @@ export const enum HttpCodeEnum {
    * 服务器错误
    */
   INTERNAL_SERVER_ERROR = 500,
+}
+
+export const enum ErrorCodeEnum {
+  /**
+   * token过期
+   */
+  TOKEN_EXPIRED = 40101,
 }
