@@ -1,18 +1,23 @@
 import type { App } from "vue";
-import { createWebHistory, createRouter } from "vue-router";
+import { createWebHistory, createRouter, RouteRecordRaw } from "vue-router";
 
-const routes = [
+const routes: RouteRecordRaw[] = [
   {
     path: "/",
     component: () => import("@/components/HelloWorld.vue"),
     meta: { hidden: true },
   },
   {
-    path: "/401",
-    component: () => import("@/views/error/401.vue"),
+    path: "/login",
+    name: "Login",
+    component: () => import("@/views/auth/login.vue"),
     meta: { hidden: true },
   },
-  { path: "/:pathMatch(.*)", component: () => import("@/views/error/404.vue") },
+  {
+    path: "/:pathMatch(.*)",
+    name: "NotFound",
+    component: () => import("@/views/error/404.vue"),
+  },
 ];
 
 const router = createRouter({
