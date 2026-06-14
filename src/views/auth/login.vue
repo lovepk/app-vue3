@@ -1,5 +1,5 @@
 <template>
-  <div>test</div>
+  <div class="color-main">test</div>
 </template>
 
 <script setup lang="ts"></script>
